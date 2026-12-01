@@ -21,13 +21,17 @@ layout: default
       <span class="post-tags">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
         {% for tag in page.tags %}
-          <span class="post-tag">{{ tag }}</span>
+          <a class="post-tag" href="{{ '/papers/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag | escape }}</a>
         {% endfor %}
       </span>
       {% endif %}
     </div>
   </header>
 
+  {% if page.paper %}
+  {% include paper-meta.html paper=page.paper status=page.reading_status %}
+  {% endif %}
+  <nav class="research-toc" aria-label="文章目录" hidden><details open><summary>文章目录</summary><ol></ol></details></nav>
   <div class="post-content">
     {{ content }}
   </div>

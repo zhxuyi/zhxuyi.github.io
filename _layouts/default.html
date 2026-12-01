@@ -7,6 +7,36 @@
   <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/research.js' | relative_url }}"></script>
+  {% if page.layout == 'post' and page.math != false %}
+  <script>
+  window.MathJax = {tex: {inlineMath: [['
+<body>
+  {% include header.html %}
+  <main class="main-content">
+    <div class="container">
+      {{ content }}
+    </div>
+  </main>
+  {% include footer.html %}
+</body>
+</html>
+,'
+<body>
+  {% include header.html %}
+  <main class="main-content">
+    <div class="container">
+      {{ content }}
+    </div>
+  </main>
+  {% include footer.html %}
+</body>
+</html>
+], ['\\(','\\)']], displayMath: [['$','$'], ['\\[','\\]']], processEscapes: true}, options: {skipHtmlTags: ['script','noscript','style','textarea','pre','code']}};
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+  {% endif %}
 </head>
 <body>
   {% include header.html %}

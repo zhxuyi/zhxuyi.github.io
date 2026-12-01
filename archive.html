@@ -1,0 +1,9 @@
+---
+layout: default
+title: 文章归档
+permalink: /archive/
+---
+<section class="research-library"><p class="research-kicker">ARCHIVE</p><h1 class="page-title">文章归档</h1>
+{% assign groups = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% for group in groups %}<h2>{{ group.name }}</h2><ul class="archive-list">{% for p in group.items %}<li><time>{{ p.date | date: "%m-%d" }}</time> <a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></li>{% endfor %}</ul>{% endfor %}
+</section>

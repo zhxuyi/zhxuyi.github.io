@@ -1,0 +1,1 @@
+{% case include.status %}{% when 'to-read' %}<span class="reading-status">待读</span>{% when 'reading' %}<span class="reading-status">阅读中</span>{% when 'read' %}<span class="reading-status">已读</span>{% when 'reproduced' %}<span class="reading-status">已复现</span>{% else %}<span class="reading-status">未标记</span>{% endcase %}

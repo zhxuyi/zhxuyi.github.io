@@ -1,9 +1,9 @@
-title: "zhxuyi的博客"
-description: "记录技术、思考与生活"
+title: "zhxuyi | 科研笔记"
+description: "AI 加速器 · 体系结构 · Mapping 与性能建模"
 author:
   name: "zhxuyi"
   email: ""
-  bio: "热爱技术，喜欢分享。"
+  bio: "记录论文阅读、技术理解与科研实践。"
 
 url: "https://zhxuyi.github.io"
 baseurl: ""

@@ -1,0 +1,26 @@
+---
+layout: default
+title: 论文笔记
+permalink: /papers/
+---
+<section class="research-library">
+  <p class="research-kicker">PAPER LIBRARY</p><h1 class="page-title">论文阅读笔记</h1>
+  <p>按研究方向和阅读进度检索。阅读状态由文章作者维护。</p>
+  <div class="research-filters">
+    <label>关键词<input id="paper-query" type="search" placeholder="标题、作者、会议、标签"></label>
+    <label>标签<select id="paper-tag"><option value="">全部标签</option>{% assign tags = site.tags | sort %}{% for tag in tags %}{% assign used = false %}{% for p in tag[1] %}{% if p.paper %}{% assign used = true %}{% endif %}{% endfor %}{% if used %}<option value="{{ tag[0] | escape }}">{{ tag[0] | escape }}</option>{% endif %}{% endfor %}</select></label>
+    <label>阅读状态<select id="paper-status"><option value="">全部状态</option><option value="to-read">待读</option><option value="reading">阅读中</option><option value="read">已读</option><option value="reproduced">已复现</option><option value="unmarked">未标记</option></select></label>
+  </div>
+  <p id="paper-count" aria-live="polite"></p>
+  <div id="paper-list">
+  {% for p in site.posts %}{% if p.paper %}
+  <article class="library-item" data-tags="{{ p.tags | jsonify | escape }}" data-status="{{ p.reading_status | default: 'unmarked' | escape }}">
+    <div class="library-meta">{{ p.paper.venue | escape }}{% if p.paper.year %} · {{ p.paper.year }}{% endif %} · {% include reading-status.html status=p.reading_status %}</div>
+    <h2><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h2>
+    <p>{{ p.paper.authors | escape }}</p><p>{{ p.excerpt | strip_html | truncate: 160 | escape }}</p>
+    <div class="tag-links">{% for tag in p.tags %}<a class="post-tag" href="?tag={{ tag | url_encode }}">{{ tag | escape }}</a>{% endfor %}</div>
+  </article>
+  {% endif %}{% endfor %}
+  </div>
+  <noscript>启用 JavaScript 可使用筛选功能。</noscript>
+</section>

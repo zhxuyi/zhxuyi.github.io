@@ -1,0 +1,12 @@
+---
+layout: default
+title: 全文搜索
+permalink: /search/
+---
+<section class="research-library" id="search-app" data-index="{{ '/search-index.json' | relative_url }}">
+<p class="research-kicker">SEARCH</p><h1 class="page-title">全文搜索</h1>
+<label for="search-query">输入关键词（支持中文、英文和多关键词）</label>
+<input id="search-query" type="search" placeholder="例如：Roofline bandwidth" autocomplete="off">
+<p id="search-message" aria-live="polite"></p><div id="search-results"></div>
+<noscript>全文搜索需要 JavaScript。</noscript>
+</section>
