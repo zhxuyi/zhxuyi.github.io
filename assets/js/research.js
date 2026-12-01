@@ -5,6 +5,21 @@
   const lower = s => String(s || '').normalize('NFKC').toLocaleLowerCase();
   const words = s => lower(s).trim().split(/\s+/).filter(Boolean);
   const match = (text, query) => words(query).every(w => lower(text).includes(w));
+  // Open outbound links and links in article content in a separate tab.
+  // Keep site navigation, filters and same-page anchors in the current tab.
+  all('a[href]').forEach(link => {
+    const href = link.getAttribute('href').trim();
+    if (!href || href.startsWith('#') || link.hasAttribute('download')) return;
+    let url;
+    try { url = new URL(href, document.baseURI); } catch { return; }
+    if (!['http:', 'https:'].includes(url.protocol)) return;
+    const samePage = url.origin === location.origin && url.pathname === location.pathname && url.search === location.search;
+    if (samePage) return;
+    if (url.origin !== location.origin || link.closest('.post-content, .paper-meta')) {
+      link.target = '_blank';
+      link.relList.add('noopener', 'noreferrer');
+    }
+  });
   const content = $('.post-content');
   const toc = $('.research-toc');
   if (content && toc) {
