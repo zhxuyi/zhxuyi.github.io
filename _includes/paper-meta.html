@@ -5,7 +5,7 @@
     {% if include.paper.authors %}<dt>作者</dt><dd>{{ include.paper.authors | escape }}</dd>{% endif %}
     {% if include.paper.venue %}<dt>出处</dt><dd>{{ include.paper.venue | escape }}{% if include.paper.year %} · {{ include.paper.year }}{% endif %}</dd>{% endif %}
     {% if include.status %}<dt>阅读状态</dt><dd>{% include reading-status.html status=include.status %}</dd>{% endif %}
-    {% if include.paper.url %}<dt>原文</dt><dd><a href="{{ include.paper.url | escape }}" rel="noopener noreferrer">论文链接</a></dd>{% endif %}
-    {% if include.paper.code %}<dt>代码</dt><dd><a href="{{ include.paper.code | escape }}" rel="noopener noreferrer">代码仓库</a></dd>{% endif %}
+    {% if include.paper.url %}<dt>原文</dt><dd><a href="{{ include.paper.url | escape }}" target="_blank" rel="noopener noreferrer">论文链接</a></dd>{% endif %}
+    {% if include.paper.code %}<dt>代码</dt><dd><a href="{{ include.paper.code | escape }}" target="_blank" rel="noopener noreferrer">代码仓库</a></dd>{% endif %}
   </dl>
 </section>
