@@ -25,9 +25,13 @@ LLM 从数据中心向边缘 NPU 迁移时，模型权重存储、激活传输�
 
 因此，本文不是单纯提出一种更低位宽的数据格式，也不是简单设计一个新的通用矩阵乘法加速器，而是通过格式搜索、专用 MAC 数据通路生成、NPU 集成与模型精度评估，寻找精度和硬件成本之间的 Pareto 最优配置。
 
-![MX-like 设计空间及联合评估流程示意](/assets/images/mx-like/design-space.svg)
 
-*图 1. 根据原文 Fig. 1（第 1 页）重新绘制的设计空间与评估关系。*
+
+![MX-like 三维设计空间与自动化软硬件联合探索框架](/assets/images/mx-like/original/fig-1.png)
+
+*原文 Fig. 1（PDF 第 1 页）：MX-like 三维设计空间与自动化软硬件联合探索框架。来源：Zhao et al., ASP-DAC 2027，[论文原文](https://arxiv.org/abs/2610.26083v1){:target="_blank" rel="noopener noreferrer"}，CC BY 4.0，仅裁剪。*
+
+
 
 ## 2. Block-scaled Quantization and Related Work
 
@@ -114,6 +118,12 @@ Activation 往往存在明显异常值和长尾分布，而 Weight 更接近高�
 
 ### 3.4 初步搜索与空间裁剪
 
+![不同共享尺度下对称及非对称格式的相对 PPL 退化](/assets/images/mx-like/original/fig-2.png)
+
+*原文 Fig. 2（PDF 第 3 页）：不同共享尺度下对称及非对称格式的相对 PPL 退化。来源：Zhao et al., ASP-DAC 2027，[论文原文](https://arxiv.org/abs/2610.26083v1){:target="_blank" rel="noopener noreferrer"}，CC BY 4.0，仅裁剪。*
+
+
+
 Fig. 2（第 3 页）使用 Qwen2.5-3B 和 Llama-3.2-1B，在 WikiText-2 上抽取 30 条长度 2048 token 的序列进行初步搜索。作者使用相对困惑度退化（Relative PPL degradation），即论文 Eq. (2)：
 
 $$
@@ -140,9 +150,13 @@ $$
 
 ### 4.2 数据通路结构
 
-![四路点积与尺度累积数据通路](/assets/images/mx-like/datapath.svg)
 
-*图 2. 根据原文 Fig. 3(a)（第 5 页）重新绘制的逻辑关系，省略部分信号和控制线。*
+
+![参数化 MAC 数据通路、SNAX 集成及自动化 co-design 流程](/assets/images/mx-like/original/fig-3.png)
+
+*原文 Fig. 3（PDF 第 5 页）：参数化 MAC 数据通路、SNAX 集成及自动化 co-design 流程。来源：Zhao et al., ASP-DAC 2027，[论文原文](https://arxiv.org/abs/2610.26083v1){:target="_blank" rel="noopener noreferrer"}，CC BY 4.0，仅裁剪。*
+
+
 
 一个 MAC 的主要处理过程包括：
 
@@ -236,6 +250,12 @@ $$
 
 ### 6.2 Accuracy Characterization（Fig. 4）
 
+![四种模型在 WikiText-2 与 C4 上的相对 PPL 退化](/assets/images/mx-like/original/fig-4.png)
+
+*原文 Fig. 4（PDF 第 5 页）：四种模型在 WikiText-2 与 C4 上的相对 PPL 退化。来源：Zhao et al., ASP-DAC 2027，[论文原文](https://arxiv.org/abs/2610.26083v1){:target="_blank" rel="noopener noreferrer"}，CC BY 4.0，仅裁剪。*
+
+
+
 Fig. 4（第 5 页）上半部分是 WikiText-2，下半部分是 C4；四组列分别为 A6W6、A4W4、A6W4、A8W4，每组比较四种尺度。颜色表示相对 PPL 退化而非绝对 PPL。该图将初步筛选扩展至四个模型和两个数据集。
 
 在 A6W6 代表的较高精度区域，论文报告所比较的尺度平均 ΔPPL 接近，处于约 1.0–1.4% 的窄范围。A4W4 则表现出显著差异：UE8M0 的平均 ΔPPL 达到 45.0%，带尾数尺度能显著缓解退化。根据 Section 4.2 和 4.4 的汇总结果：
@@ -251,6 +271,12 @@ Fig. 4（第 5 页）上半部分是 WikiText-2，下半部分是 C4；四组列
 UE4M4 在部分 FP4 配置上精度略优，但 UE5M3 具有更大的动态范围。Qwen3-1.7B 的后部层存在激活异常值；当 Activation 使用 MXINT8 时，四位指数的 UE4M4 与 UE4M3 无法充分覆盖其所需尺度范围，精度反而下降，而 UE5M3 保持了更好的鲁棒性。因此，不能只凭元素位宽判断量化精度，也不能简单认为尾数越多越好。
 
 ### 6.3 Hardware Cost Evaluation（Fig. 5）
+
+![MAC 面积分解、SoP 位宽及系统级面积功耗分布](/assets/images/mx-like/original/fig-5.png)
+
+*原文 Fig. 5（PDF 第 6 页）：MAC 面积分解、SoP 位宽及系统级面积功耗分布。来源：Zhao et al., ASP-DAC 2027，[论文原文](https://arxiv.org/abs/2610.26083v1){:target="_blank" rel="noopener noreferrer"}，CC BY 4.0，仅裁剪。*
+
+
 
 Fig. 5(a) 对五种配置进行 MAC 面积分解。Accumulator 通常占最大比例（39–66%），分数尺度乘法器在某些配置中达到 36%。降低输入位宽并不能保证累加器同比缩小；Scale Multiplier 也不是独立于 SoP 的固定开销。
 
@@ -274,9 +300,13 @@ Fig. 5(d) 则比较系统级面积及功耗。126 个配置中，有 60 个在�
 
 作者给出三个示例边缘部署预算：ΔPPL 不超过 20%，面积不超过 0.7 mm²，功耗不超过 60 mW。
 
-![典型配置的面积功耗与约束](/assets/images/mx-like/cost-comparison.svg)
 
-*图 3. 根据原文 Fig. 5(d) 与 Section 4.4 报告的三个配置重新绘制，仅显示选定样本，不是完整 Pareto 散点图。*
+
+![精度与系统面积、功耗的 Pareto 前沿及部署约束](/assets/images/mx-like/original/fig-6.png)
+
+*原文 Fig. 6（PDF 第 7 页）：精度与系统面积、功耗的 Pareto 前沿及部署约束。来源：Zhao et al., ASP-DAC 2027，[论文原文](https://arxiv.org/abs/2610.26083v1){:target="_blank" rel="noopener noreferrer"}，CC BY 4.0，仅裁剪。*
+
+
 
 A4W4 + UE8M0 的硬件开销最小，但 ΔPPL=45.0% 超过精度预算；不含 PTS 的 NVFP4-like A4W4 配置同样因 22.9% 的退化不满足该示例约束。A6W4 + UE5M3 则同时满足上述预算（面积 0.646 mm²、功耗 51.6 mW、正文报告的退化 9.9%）。
 
@@ -321,4 +351,4 @@ $$
 
 [2] [Author-released implementation](https://github.com/KULeuven-MICAS/MX-Like-for-LLM-Inference){:target="_blank" rel="noopener noreferrer"}（原文 Table 1 所列）。
 
-图示为依据 [1] 自行整理的示意或部分数据重绘，原文采用 CC BY 4.0 许可。本文的量化算例、存储流量推导和延伸研究分析均与原文实验结果区分标注。
+图示直接裁剪自 [1] 的原始 PDF，保留原有数据、图例及坐标轴，按 CC BY 4.0 许可注明来源。本文的量化算例、存储流量推导和延伸研究分析均与原文实验结果区分标注。
