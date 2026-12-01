@@ -8,4 +8,3 @@
 6. 本地检查：`bundle install`，然后 `bundle exec jekyll serve`。访问 localhost:4000。
 7. 提交到 main 后，原有 GitHub Actions 自动构建部署。检查 Actions 是否成功。
 
-Roofline 原始 Markdown 与图片保留在原路径；发布副本日期为迁移日期。旧文章没有被重分类。
