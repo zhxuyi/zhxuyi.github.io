@@ -333,4 +333,4 @@ $$
 
 [2] [Author-released implementation](https://github.com/KULeuven-MICAS/MX-Like-for-LLM-Inference){:target="_blank" rel="noopener noreferrer"}（原文 Table 1 所列）。
 
-本文配图均裁剪自参考文献 [1]，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。本文的量化算例、存储流量推导和延伸研究分析均与原文实验结果区分标注。
+本文的量化算例、存储流量推导和延伸研究分析均与原文实验结果区分标注。
