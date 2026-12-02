@@ -25,7 +25,7 @@ OCP MX 使用只有指数的 UE8M0，尺度相乘可以转化为指数调整；N
 
 ![MX-like 三维设计空间与自动化软硬件联合探索框架](/assets/images/mx-like/original/fig-1.png)
 
-*原文 Fig. 1（PDF 第 1 页）：MX-like 三维设计空间与自动化软硬件联合探索框架。来源：Zhao et al., ASP-DAC 2027，[论文原文](https://arxiv.org/abs/2610.26083v1){:target="_blank" rel="noopener noreferrer"}，CC BY 4.0，仅裁剪。*
+*原文 Fig. 1（PDF 第 1 页）：MX-like 三维设计空间与自动化软硬件联合探索框架。*
 
 真正要回答的问题是：把共享尺度做得更精细，是否值得多增加一部分乘法器和累加器面积？如果答案依赖 A/W 的格式，就不能把三个维度分别优化。本文因此为每个配置生成专用 MAC，再把模型量化精度和实际综合成本放在一起比较。
 
@@ -116,7 +116,7 @@ UE8M0 仅能取 2 的整数次幂，向上舍入后得到 S=2。4.5/2=2.25，若
 
 ![不同共享尺度下对称及非对称格式的相对 PPL 退化](/assets/images/mx-like/original/fig-2.png)
 
-*原文 Fig. 2（PDF 第 3 页）：不同共享尺度下对称及非对称格式的相对 PPL 退化。来源：Zhao et al., ASP-DAC 2027，[论文原文](https://arxiv.org/abs/2610.26083v1){:target="_blank" rel="noopener noreferrer"}，CC BY 4.0，仅裁剪。*
+*原文 Fig. 2（PDF 第 3 页）：不同共享尺度下对称及非对称格式的相对 PPL 退化。*
 
 Fig. 2（第 3 页）使用 Qwen2.5-3B 和 Llama-3.2-1B，在 WikiText-2 上抽取 30 条长度 2048 token 的序列进行初步搜索。作者使用相对困惑度退化（Relative PPL degradation），即论文 Eq. (2)：
 
@@ -146,7 +146,7 @@ Scale 可以从块内点积中提出来。硬件不需要给每个元素乘积�
 
 ![参数化 MAC 数据通路、SNAX 集成及自动化 co-design 流程](/assets/images/mx-like/original/fig-3.png)
 
-*原文 Fig. 3（PDF 第 5 页）：参数化 MAC 数据通路、SNAX 集成及自动化 co-design 流程。来源：Zhao et al., ASP-DAC 2027，[论文原文](https://arxiv.org/abs/2610.26083v1){:target="_blank" rel="noopener noreferrer"}，CC BY 4.0，仅裁剪。*
+*原文 Fig. 3（PDF 第 5 页）：参数化 MAC 数据通路、SNAX 集成及自动化 co-design 流程。*
 
 一个 MAC 的主要处理过程包括：
 
@@ -242,7 +242,7 @@ $$
 
 ![四种模型在 WikiText-2 与 C4 上的相对 PPL 退化](/assets/images/mx-like/original/fig-4.png)
 
-*原文 Fig. 4（PDF 第 5 页）：四种模型在 WikiText-2 与 C4 上的相对 PPL 退化。来源：Zhao et al., ASP-DAC 2027，[论文原文](https://arxiv.org/abs/2610.26083v1){:target="_blank" rel="noopener noreferrer"}，CC BY 4.0，仅裁剪。*
+*原文 Fig. 4（PDF 第 5 页）：四种模型在 WikiText-2 与 C4 上的相对 PPL 退化。*
 
 Fig. 4（第 5 页）上半部分是 WikiText-2，下半部分是 C4；四组列分别为 A6W6、A4W4、A6W4、A8W4，每组比较四种尺度。颜色表示相对 PPL 退化而非绝对 PPL。该图将初步筛选扩展至四个模型和两个数据集。
 
@@ -262,7 +262,7 @@ Fig. 4 最反直觉的是 A6W4→A8W4：Activation 精度提高后，UE4M4 的�
 
 ![MAC 面积分解、SoP 位宽及系统级面积功耗分布](/assets/images/mx-like/original/fig-5.png)
 
-*原文 Fig. 5（PDF 第 6 页）：MAC 面积分解、SoP 位宽及系统级面积功耗分布。来源：Zhao et al., ASP-DAC 2027，[论文原文](https://arxiv.org/abs/2610.26083v1){:target="_blank" rel="noopener noreferrer"}，CC BY 4.0，仅裁剪。*
+*原文 Fig. 5（PDF 第 6 页）：MAC 面积分解、SoP 位宽及系统级面积功耗分布。*
 
 Fig. 5(a) 中占面积最多的往往是 Accumulator（39–66%），而不是前端的元素乘法器。分数尺度乘法器在部分配置中也达到 36%。联系前面的 41 bit 推导，就能理解低精度输入为什么没有带来同比例的内部位宽缩减。
 
@@ -288,7 +288,7 @@ Fig. 5(d) 则比较系统级面积及功耗。126 个配置中，有 60 个在�
 
 ![精度与系统面积、功耗的 Pareto 前沿及部署约束](/assets/images/mx-like/original/fig-6.png)
 
-*原文 Fig. 6（PDF 第 7 页）：精度与系统面积、功耗的 Pareto 前沿及部署约束。来源：Zhao et al., ASP-DAC 2027，[论文原文](https://arxiv.org/abs/2610.26083v1){:target="_blank" rel="noopener noreferrer"}，CC BY 4.0，仅裁剪。*
+*原文 Fig. 6（PDF 第 7 页）：精度与系统面积、功耗的 Pareto 前沿及部署约束。*
 
 A4W4 + UE8M0 的硬件开销最小，但 ΔPPL=45.0% 超过精度预算；不含 PTS 的 NVFP4-like A4W4 配置同样因 22.9% 的退化不满足该示例约束。A6W4 + UE5M3 则同时满足上述预算（面积 0.646 mm²、功耗 51.6 mW、正文报告的退化 9.9%）。
 
@@ -333,4 +333,4 @@ $$
 
 [2] [Author-released implementation](https://github.com/KULeuven-MICAS/MX-Like-for-LLM-Inference){:target="_blank" rel="noopener noreferrer"}（原文 Table 1 所列）。
 
-图示直接裁剪自 [1] 的原始 PDF，保留原有数据、图例及坐标轴，按 CC BY 4.0 许可注明来源。本文的量化算例、存储流量推导和延伸研究分析均与原文实验结果区分标注。
+本文配图均裁剪自参考文献 [1]，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。本文的量化算例、存储流量推导和延伸研究分析均与原文实验结果区分标注。
