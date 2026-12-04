@@ -28,9 +28,6 @@ layout: default
           {% endif %}
         </div>
       </header>
-      {% if post.excerpt %}
-      <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 50 }}</p>
-      {% endif %}
       <a class="read-more" href="{{ post.url | relative_url }}">阅读全文 →</a>
     </article>
     {% endfor %}

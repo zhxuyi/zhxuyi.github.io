@@ -17,7 +17,7 @@ permalink: /papers/
   <article class="library-item" data-tags="{{ p.tags | jsonify | escape }}" data-status="{{ p.reading_status | default: 'unmarked' | escape }}">
     <div class="library-meta">{{ p.paper.venue | escape }}{% if p.paper.year %} · {{ p.paper.year }}{% endif %} · {% include reading-status.html status=p.reading_status %}</div>
     <h2><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h2>
-    <p>{{ p.paper.authors | escape }}</p><p>{{ p.excerpt | strip_html | truncate: 160 | escape }}</p>
+    <p>{{ p.paper.authors | escape }}</p>
     <div class="tag-links">{% for tag in p.tags %}<a class="post-tag" href="?tag={{ tag | url_encode }}">{{ tag | escape }}</a>{% endfor %}</div>
   </article>
   {% endif %}{% endfor %}

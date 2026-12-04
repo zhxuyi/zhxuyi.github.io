@@ -15,8 +15,6 @@ paper:
   code: "https://github.com/KULeuven-MICAS/MX-Like-for-LLM-Inference"
 ---
 
-> KU Leuven, ESAT-MICAS. 本文阅读基于 arXiv:2610.26083v1（2026 年 10 月 19 日）。论文首页标注 ASP-DAC 2027（2027 年 1 月 25–28 日），此处采用论文所列会议年份，并非表示会议已召开。
-
 ## 1. 研究问题：共享尺度到底应该怎样编码
 
 这篇论文值得关注的是 Scale 的格式，而不只是 FP4、FP6 或 FP8 的选择。相同的元素位宽下，Scale 可以让两个量化配置具有很不同的精度和硬件成本。
