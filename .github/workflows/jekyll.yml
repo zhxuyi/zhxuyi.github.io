@@ -65,18 +65,41 @@ jobs:
         uses: actions/cache@v4
         with:
           path: assets/images/hit/original
-          key: hit-figures-v1-${{ hashFiles('scripts/crop_hit_figures.py') }}
+          key: hit-figures-v2-${{ hashFiles('scripts/crop_hit_figures.py') }}
       - name: Extract HiT original figures
         if: steps.hit-figures.outputs.cache-hit != 'true'
-        continue-on-error: true
         run: |
           python3 -m pip install --disable-pip-version-check PyMuPDF==1.26.7
           python3 scripts/crop_hit_figures.py
+      - name: Verify HiT figure files
+        run: |
+          for n in 4 5 6 7 9 10 11 16 17 18; do test -s "assets/images/hit/original/fig-${n}.png" || exit 1; done
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      - name: Verify rendered HiT article
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          class Images(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.sources = set()
+              def handle_starttag(self, tag, attrs):
+                  if tag == "img":
+                      self.sources.add(dict(attrs).get("src"))
+          page = Path("_site/2026/12/10/hit/index.html")
+          parser = Images()
+          parser.feed(page.read_text(encoding="utf-8"))
+          for n in (4, 5, 6, 7, 9, 10, 11, 16, 17, 18):
+              path = f"/assets/images/hit/original/fig-{n}.png"
+              assert path in parser.sources, f"Article missing rendered img: {path}"
+              assert (Path("_site") / path.lstrip("/")).stat().st_size > 1024, f"Missing output image: {path}"
+          print("Verified all 10 HiT figure elements and output images")
+          PY
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3
