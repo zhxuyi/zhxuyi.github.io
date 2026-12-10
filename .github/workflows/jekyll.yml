@@ -60,6 +60,18 @@ jobs:
         run: |
           for n in 1 2 4 5 7 8; do test -s "assets/images/picachu/original/fig-${n}.png" || exit 1; done
           for n in 1 2 3 4 5 6; do test -s "assets/images/mx-like/original/fig-${n}.png" || exit 1; done
+      - name: Cache HiT original figures
+        id: hit-figures
+        uses: actions/cache@v4
+        with:
+          path: assets/images/hit/original
+          key: hit-figures-v1-${{ hashFiles('scripts/crop_hit_figures.py') }}
+      - name: Extract HiT original figures
+        if: steps.hit-figures.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: |
+          python3 -m pip install --disable-pip-version-check PyMuPDF==1.26.7
+          python3 scripts/crop_hit_figures.py
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
